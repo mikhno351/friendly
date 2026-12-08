@@ -1,11 +1,11 @@
 import { createBrowserRouter } from "react-router";
 
-import PageLogin from "../../pages/PageLogin.tsx";
+import PageAuth from "../../pages/PageAuth";
 
 const router = createBrowserRouter([
   {
     path: "*",
-    element: <PageLogin />,
+    element: <PageAuth />,
   },
 ]);
 
