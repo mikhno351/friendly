@@ -1,5 +1,5 @@
 .page {
-  @apply flex items-center justify-center w-full h-full bg-material-surface-container-high;
+  @apply flex items-center justify-center w-full h-full bg-material-surface-container-low;
 
   & > .substrate {
     @apply flex flex-col w-full max-w-4xl;
@@ -8,7 +8,7 @@
       @apply w-full;
 
       &::part(card) {
-        @apply rounded-4xl;
+        @apply rounded-4xl bg-material-surface;
       }
 
       &::part(content) {

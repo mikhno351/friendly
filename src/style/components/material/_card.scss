@@ -1,5 +1,5 @@
 @layer utilities {
   .material-card-flat::part(card) {
-    @apply shadow-none !important;
+    @apply shadow-none;
   }
 }

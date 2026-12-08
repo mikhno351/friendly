@@ -4,4 +4,5 @@
 declare const __CONFIG__: {
   defaultLocale: string;
   supportedLocales: string[];
+  apiBaseUrl: string;
 };
