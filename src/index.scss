@@ -1,0 +1,8 @@
+@use "./style/collections/base" as collection_base;
+@use "./style/collections/typefaces" as collection_typefaces;
+
+@use "./style/components/card" as component_card;
+
+body, #root {
+  @apply flex w-full;
+}
