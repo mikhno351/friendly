@@ -10,7 +10,6 @@
     "types": [
       "vite/client"
     ],
-    "baseUrl": ".",
     /* Paths aliases */
     "paths": {
       "@src/*": [

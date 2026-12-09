@@ -11,6 +11,7 @@
     "skipLibCheck": true,
     /* Bundler mode */
     "module": "nodenext",
+    "allowJs": true,
     "allowImportingTsExtensions": true,
     "verbatimModuleSyntax": true,
     "moduleDetection": "force",
@@ -22,6 +23,6 @@
     "noFallthroughCasesInSwitch": true
   },
   "include": [
-    "vite.config.js"
+    "vite.config.js", "app.config.js"
   ]
 }

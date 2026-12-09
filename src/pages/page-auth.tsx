@@ -39,7 +39,6 @@ const PageAuth = () => {
             console.debug('PageLogin (handleSubmit):', JSON.stringify(Object.fromEntries(formData)));
 
             const email = currentEmail ?? formData.get('email') as string;
-            const code = formData.get('code') as string;
 
             if (!isStringNonEmpty(email)) {
                 throw new Error('Email is required.');
@@ -85,6 +84,7 @@ const PageAuth = () => {
                                 <TextField type={'email'} name={'email'} variant="outlined"
                                            autocomplete={'off'} label={t('login.field.label.enter_email')}
                                            value={currentEmail ?? undefined}
+                                           supportingText={errorMessageSubmit ?? undefined}
                                            disabled={isStringNonEmpty(currentEmail)}/>
                                 {isStringNonEmpty(currentEmail) && <TextField type={'text'} name={'code'} variant="outlined" autocomplete={'off'}
                                            label={t('login.field.label.enter_code')} placeholder={'0000-0000'}

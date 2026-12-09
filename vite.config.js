@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 
 // https://vite.dev/config/
 export default defineConfig({
-    base: '/friendly',
+    base: '/friendly/',
     css: {
         modules: {
             generateScopedName: '[hash:base64:8]',
