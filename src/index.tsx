@@ -1,14 +1,14 @@
 import 'material/styles/base';
 
-import './index.scss';
+import '@src/index.scss';
 
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { RouterProvider } from 'react-router';
 
-import './app/i18n';
+import '@src/app/i18n';
 
-import router from './app/react/router';
+import router from '@src/app/react/router';
 
 import { applyScheme } from 'material/theme';
 import { createSchemeByName } from 'material/theme/variants';

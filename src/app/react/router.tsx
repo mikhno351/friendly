@@ -1,8 +1,8 @@
-import { createBrowserRouter } from "react-router";
+import { createHashRouter } from "react-router";
 
-import PageAuth from "../../pages/PageAuth";
+import PageAuth from "../../pages/page-auth";
 
-const router = createBrowserRouter([
+const router = createHashRouter([
   {
     path: "*",
     element: <PageAuth />,

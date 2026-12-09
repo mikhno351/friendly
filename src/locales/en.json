@@ -8,7 +8,8 @@
     },
     "field": {
       "label": {
-        "enter_email": "Enter your email"
+        "enter_email": "Enter your email",
+        "enter_code": "Enter code"
       }
     },
     "actions": {

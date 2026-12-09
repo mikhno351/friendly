@@ -1,12 +1,8 @@
 import type { AxiosResponse } from 'axios';
 
-import AbstractBackendService from '../../../common/abstract/AbstractBackendService';
+import AbstractBackendService from '@src/common/abstract/abstract-backend-service';
 
-export interface Session {
-    id: number;
-    token: string;
-    accessHash: string;
-}
+import type { Session } from '@src/domain/services/session-service';
 
 interface EmailRequest {
     email: string;
