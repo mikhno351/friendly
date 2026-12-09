@@ -1,6 +1,6 @@
 import { createHashRouter } from "react-router";
 
-import PageAuth from "../../pages/page-auth";
+import PageAuth from "@src/pages/page-auth";
 
 const router = createHashRouter([
   {

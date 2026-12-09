@@ -1,22 +1,22 @@
 .page {
-  @apply flex items-center justify-center w-full h-full bg-material-surface-container-low;
+  @apply flex items-center justify-center w-full h-full bg-material-surface-container-low md:max-lg:bg-material-surface max-sm:bg-material-surface;
 
   & > .substrate {
-    @apply flex flex-col w-full max-w-4xl;
+    @apply flex flex-col w-full max-w-4xl max-md:max-w-md md:max-lg:max-w-[unset] max-sm:max-w-[unset] md:max-lg:h-full max-sm:h-full;
 
     & > .card {
-      @apply w-full;
+      @apply w-full select-none;
 
       &::part(card) {
-        @apply rounded-4xl bg-material-surface;
+        @apply rounded-4xl md:max-lg:rounded-none max-sm:rounded-none bg-material-surface;
       }
 
       &::part(content) {
-        @apply p-8;
+        @apply p-8 max-md:p-6;
       }
 
       & .content {
-        @apply flex gap-x-16 w-full;
+        @apply flex max-md:flex-col gap-x-16 gap-y-10 w-full;
 
         & > .heading {
           @apply flex flex-col items-start gap-4 w-full;
@@ -27,20 +27,32 @@
         }
 
         & > .form {
-          @apply flex flex-col gap-8 w-full mt-auto;
+          @apply flex flex-col gap-10 w-full mt-auto;
+
+          & > p {
+            @apply text-sm;
+          }
 
           & > .fields {
             @apply flex flex-col gap-6 w-full;
           }
 
           & > .actions {
-            @apply flex items-center justify-end gap-4 w-full;
+            @apply flex items-center justify-end max-md:justify-between gap-4 w-full;
+
+            & > *:first-child {
+              @apply max-md:-left-[11px] relative;
+            }
           }
         }
       }
 
       & .loading {
-        @apply mb-8;
+        @apply flex items-center justify-center w-full h-full bg-material-surface/70 inset-0 absolute z-[1];
+
+        &::part(progress) {
+          @apply p-0;
+        }
       }
     }
   }

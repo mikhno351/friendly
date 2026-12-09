@@ -13,8 +13,14 @@
       }
     },
     "actions": {
+      "anchor": {
+        "original_client": "Go to the original client"
+      },
       "next": "Next",
       "register": "Create account"
+    },
+    "description": {
+      "original_client": "Need access to all features? Continue using the original client."
     }
   }
 }

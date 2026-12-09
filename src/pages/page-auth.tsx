@@ -1,6 +1,8 @@
-import styles from '@src/style/pages/page-auth.module.scss';
+import style from '@src/style/pages/page-auth.module.scss';
 
-import axios, { HttpStatusCode } from 'axios';
+import axios, { type AxiosResponse, HttpStatusCode } from 'axios';
+
+import { toNumber } from '@src/app/helper/helper-to-of-type';
 
 import { type SubmitEvent, useState } from 'react';
 
@@ -10,15 +12,16 @@ import { isStringNonEmpty } from '@src/app/helper/helper-is-of-type';
 
 import { Button, Card, LoadingIndicator, TextField } from 'material/react';
 
+import Anchor from '@src/components/elements/element-anchor';
+
 import AuthService from '@src/domain/services/auth/auth-service';
 
-const loginService = new AuthService();
+const authService = new AuthService();
 
 const PageAuth = () => {
     const { t } = useTranslation();
 
-    const [errorMessageSubmit, setErrorMessageSubmit] = useState<string | null>(null);
-    const [currentEmail, setCurrentEmail] = useState<string | null>(null);
+    const [currentEmail, setCurrentEmail] = useState<string | undefined>(undefined);
 
     const [loading, setLoading] = useState<boolean>(false);
 
@@ -29,68 +32,79 @@ const PageAuth = () => {
     const handleSubmit = async (event: SubmitEvent<HTMLFormElement>) => {
         event.preventDefault();
 
+        if (loading) {
+            throw new Error('Request from the form is being processed.');
+        }
+
+        const formData = new FormData(event.currentTarget);
+
+        console.debug('PageLogin (handleSubmit):', JSON.stringify(Object.fromEntries(formData)));
+
+        const email = currentEmail ?? formData.get('email') as string;
+        const code = formData.get('code') as string;
+
+        setLoading(true);
+
         try {
-            if (loading) {
-                throw new Error('Request from the form is being processed.');
-            }
+            let response: AxiosResponse | null = null;
 
-            const formData = new FormData(event.currentTarget);
-
-            console.debug('PageLogin (handleSubmit):', JSON.stringify(Object.fromEntries(formData)));
-
-            const email = currentEmail ?? formData.get('email') as string;
-
-            if (!isStringNonEmpty(email)) {
-                throw new Error('Email is required.');
-            }
-
-            setErrorMessageSubmit(null);
-            setLoading(true);
-
-            try {
-                const response = await loginService.sendEmailRequest({ email });
-
-                console.debug('PageLogin (handleSubmit) response:', response, response.data);
-
+            if (isStringNonEmpty(email) && email != currentEmail) {
+                response = await authService.sendEmailRequest({
+                    email: email
+                });
                 setCurrentEmail(email);
-            } catch (error) {
-                if (axios.isAxiosError(error)) {
-                    if (error.response?.status === HttpStatusCode.BadRequest) {
-                        setErrorMessageSubmit(error.response.data as string);
-                    } else {
-                        setErrorMessageSubmit(error.message as string);
-                    }
-                }
-            } finally {
-                setLoading(false);
+            } else if (isStringNonEmpty(code)) {
+                response = await authService.sendCodeRequest({
+                    email: email,
+                    code: toNumber(code)
+                });
+            } else {
+                throw new Error('Unknown type of request.');
             }
+
+            console.debug('Response:', response);
         } catch (error) {
-            setErrorMessageSubmit(String(error));
+            if (axios.isAxiosError(error)) {
+                if (error.response?.status === HttpStatusCode.BadRequest) {
+                    console.error(error.response.data as string);
+                } else {
+                    console.error(error.message as string);
+                }
+            } else {
+                console.error(error);
+            }
+        } finally {
+            setLoading(false);
         }
     };
 
     return (
-        <div className={styles.page}>
-            <div className={styles.substrate}>
-                <Card className={Array.from([styles.card, 'material-card--flat']).join(' ')}>
-                    {loading && (<LoadingIndicator className={styles.loading} size={72}/>)}
-                    <div className={styles.content}>
-                        <div className={styles.heading}>
+        <div className={style.page}>
+            <div className={style.substrate}>
+                <Card className={Array.from([style.card, 'material-card--flat']).join(' ')}>
+                    {loading && (<LoadingIndicator className={style.loading} size={76}/>)}
+                    <div className={style.content}>
+                        <div className={style.heading}>
                             <h2>{t('login.heading.sign_in')}</h2>
                             <p>{t('login.heading.description.sign_in')}</p>
                         </div>
-                        <form className={styles.form} onSubmit={handleSubmit}>
-                            <div className={styles.fields}>
-                                <TextField type={'email'} name={'email'} variant="outlined"
-                                           autocomplete={'off'} label={t('login.field.label.enter_email')}
-                                           value={currentEmail ?? undefined}
-                                           supportingText={errorMessageSubmit ?? undefined}
+                        <form className={style.form} onSubmit={handleSubmit}>
+                            <div className={style.fields}>
+                                <TextField type={'email'} name={'email'} variant={'outlined'}
+                                           label={t('login.field.label.enter_email')}
+                                           value={currentEmail}
+                                           autocomplete={'off'}
                                            disabled={isStringNonEmpty(currentEmail)}/>
-                                {isStringNonEmpty(currentEmail) && <TextField type={'text'} name={'code'} variant="outlined" autocomplete={'off'}
-                                           label={t('login.field.label.enter_code')} placeholder={'0000-0000'}
-                                           disabled={!isStringNonEmpty(currentEmail)} />}
+                                {isStringNonEmpty(currentEmail) &&
+                                    <TextField type={'text'} name={'code'} variant={'outlined'} autocomplete={'off'}
+                                               label={t('login.field.label.enter_code')} placeholder={'0000-0000'}
+                                               inputMode={'numeric'} pattern={'\\d{4}-\\d{4}'}
+                                               disabled={!isStringNonEmpty(currentEmail)}/>}
                             </div>
-                            <div className={styles.actions}>
+                            <p>{t('login.description.original_client')} <Anchor
+                                href={'https://web.getfriend.ly'}>{t('login.actions.anchor.original_client')}</Anchor>
+                            </p>
+                            <div className={style.actions}>
                                 <Button type={'button'} variant={'text'} onClick={handleRegister}>
                                     {t('login.actions.register')}
                                 </Button>

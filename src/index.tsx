@@ -8,7 +8,7 @@ import { RouterProvider } from 'react-router';
 
 import '@src/app/i18n';
 
-import router from '@src/app/react/router';
+import router from '@src/app/instance/router';
 
 import { applyScheme } from 'material/theme';
 import { createSchemeByName } from 'material/theme/variants';
