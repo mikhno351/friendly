@@ -4,7 +4,7 @@ import axios, { type AxiosResponse, HttpStatusCode } from 'axios';
 
 import { toNumber } from '@src/app/helper/helper-to-of-type';
 
-import { type SubmitEvent, useState } from 'react';
+import { type SubmitEvent, useEffect, useState } from 'react';
 
 import { useTranslation } from 'react-i18next';
 
@@ -15,8 +15,10 @@ import { Button, Card, LoadingIndicator, TextField } from 'material/react';
 import Anchor from '@src/components/elements/element-anchor';
 
 import AuthService from '@src/domain/services/auth/auth-service';
+import SessionService, { type Session } from '@src/domain/services/session-service';
 
 const authService = new AuthService();
+const sessionService = new SessionService();
 
 const PageAuth = () => {
     const { t } = useTranslation();
@@ -25,8 +27,16 @@ const PageAuth = () => {
 
     const [loading, setLoading] = useState<boolean>(false);
 
+    const [session, setSession] = useState<Session | null>(null);
+
+    useEffect(() => {
+        if (session) {
+            console.debug('Session:', session);
+        }
+    }, [session]);
+
     const handleRegister = () => {
-        window.open('https://web.getfriend.ly/sign-up');
+        window.open(__CONFIG__.originalClientUrl + '/sign-up');
     };
 
     const handleSubmit = async (event: SubmitEvent<HTMLFormElement>) => {
@@ -46,7 +56,7 @@ const PageAuth = () => {
         setLoading(true);
 
         try {
-            let response: AxiosResponse | null = null;
+            let response: AxiosResponse<string | Session> | null = null;
 
             if (isStringNonEmpty(email) && email != currentEmail) {
                 response = await authService.sendEmailRequest({
@@ -60,6 +70,10 @@ const PageAuth = () => {
                 });
             } else {
                 throw new Error('Unknown type of request.');
+            }
+
+            if (response != null && isStringNonEmpty(email) && isStringNonEmpty(code)) {
+                setSession(await sessionService.setCurrentSession(response.data as Session));
             }
 
             console.debug('Response:', response);
@@ -102,7 +116,7 @@ const PageAuth = () => {
                                                disabled={!isStringNonEmpty(currentEmail)}/>}
                             </div>
                             <p>{t('login.description.original_client')} <Anchor
-                                href={'https://web.getfriend.ly'}>{t('login.actions.anchor.original_client')}</Anchor>
+                                href={__CONFIG__.originalClientUrl}>{t('login.actions.anchor.original_client')}</Anchor>
                             </p>
                             <div className={style.actions}>
                                 <Button type={'button'} variant={'text'} onClick={handleRegister}>
