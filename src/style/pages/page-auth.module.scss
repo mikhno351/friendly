@@ -1,5 +1,7 @@
 .page {
-  @apply flex items-center justify-center w-full h-full bg-material-surface-container-low md:max-lg:bg-material-surface max-sm:bg-material-surface;
+  --defs-card-background-color: theme("backgroundColor.material.surface.container-low");
+
+  @apply flex items-center justify-center w-full h-full md:max-lg:bg-[var(--defs-card-background-color)] max-sm:bg-[var(--defs-card-background-color)];
 
   & > .substrate {
     @apply flex flex-col w-full max-w-4xl max-md:max-w-md md:max-lg:max-w-[unset] max-sm:max-w-[unset] md:max-lg:h-full max-sm:h-full;
@@ -8,7 +10,7 @@
       @apply w-full select-none;
 
       &::part(card) {
-        @apply rounded-4xl md:max-lg:rounded-none max-sm:rounded-none bg-material-surface;
+        @apply rounded-4xl md:max-lg:rounded-none max-sm:rounded-none bg-[var(--defs-card-background-color)];
       }
 
       &::part(content) {
