@@ -1,8 +1,13 @@
 /// <reference types="vite/client" />
-/// <reference types="vite-plugin-svgr/client" />
 
-declare const __CONFIG__: {
+interface AppConfig {
   defaultLocale: string;
   supportedLocales: string[];
   apiBaseUrl: string;
-};
+  originalClientUrl: string;
+  storageKeys: {
+    userSession: string;
+  };
+}
+
+declare const __CONFIG__: AppConfig;
