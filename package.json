@@ -1,11 +1,11 @@
 {
   "name": "@mikhno351/friendly",
   "private": true,
-  "version": "0.0.1-alpha",
+  "version": "0.0.2-alpha",
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "node scripts/update-version.js && tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview"
   },
