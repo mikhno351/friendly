@@ -22,5 +22,9 @@
     "description": {
       "original_client": "Need access to all features? Continue using the original client."
     }
+  },
+  "navigation": {
+    "home": "Home",
+    "people": "People"
   }
 }
