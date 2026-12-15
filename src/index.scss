@@ -3,6 +3,6 @@
 
 @use "style/components/material/card" as component_material_card;
 
-body, #root {
-  @apply flex w-full;
+html, body, #root {
+  @apply flex w-full h-full relative !important;
 }

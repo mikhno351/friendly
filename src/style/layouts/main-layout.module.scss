@@ -1,7 +1,15 @@
 .layout {
   @apply flex w-full h-full relative;
 
+  &.vertical {
+    @apply flex-col;
+  }
+
   & > .main {
     @apply w-full h-full;
+  }
+
+  & > .navigationBar {
+    @apply mt-auto bottom-0 sticky;
   }
 }
