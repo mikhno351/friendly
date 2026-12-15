@@ -6,6 +6,8 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { RouterProvider } from 'react-router';
 
+import SessionProvider from '@src/domain/context/session/session-provider';
+
 import '@src/bootstrap/i18n';
 
 import router from '@src/app/instance/router';
@@ -21,6 +23,8 @@ applyScheme(createSchemeByName('#028cfd', {
 
 createRoot(document.getElementById('root')!).render(
     <StrictMode>
-        <RouterProvider router={router}/>
+        <SessionProvider>
+            <RouterProvider router={router}/>
+        </SessionProvider>
     </StrictMode>,
 );

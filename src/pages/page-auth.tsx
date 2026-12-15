@@ -4,9 +4,11 @@ import axios, { type AxiosResponse, HttpStatusCode } from 'axios';
 
 import { toNumber } from '@src/app/helper/helper-to-of-type';
 
-import { type SubmitEvent, useEffect, useState } from 'react';
+import { type SubmitEvent, useState } from 'react';
 
 import { useTranslation } from 'react-i18next';
+
+import useSession from '@src/domain/context/session';
 
 import { isStringNonEmpty } from '@src/app/helper/helper-is-of-type';
 
@@ -27,13 +29,7 @@ const PageAuth = () => {
 
     const [loading, setLoading] = useState<boolean>(false);
 
-    const [session, setSession] = useState<Session | null>(null);
-
-    useEffect(() => {
-        if (session) {
-            console.debug('Session:', session);
-        }
-    }, [session]);
+    const { setSession } = useSession();
 
     const handleRegister = () => {
         window.open(__CONFIG__.originalClientUrl + '/sign-up');

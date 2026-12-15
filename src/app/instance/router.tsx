@@ -1,12 +1,19 @@
-import { createHashRouter } from "react-router";
+import { createHashRouter } from 'react-router';
 
-import PageAuth from "@src/pages/page-auth";
+import SessionGuard from '@src/app/middleware/guard/SessionGuard';
+
+import PageHome from '@src/pages/page-home';
 
 const router = createHashRouter([
-  {
-    path: "*",
-    element: <PageAuth />,
-  },
+    {
+        element: <SessionGuard/>,
+        children: [
+            {
+                path: '/',
+                element: <PageHome/>,
+            },
+        ],
+    },
 ]);
 
 export default router;
