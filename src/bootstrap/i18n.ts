@@ -4,19 +4,19 @@ import { initReactI18next } from 'react-i18next';
 
 import I18nextBrowserLanguageDetector from 'i18next-browser-languagedetector';
 
-import localeEn from '../locales/en.json';
+import localeEn from '@src/locales/en.json';
 
 i18n.use(I18nextBrowserLanguageDetector).use(initReactI18next).init({
     resources: {
         en: {
-            translation: localeEn,
-        },
+            translation: localeEn
+        }
     },
     interpolation: {
-        escapeValue: false,
+        escapeValue: false
     },
     fallbackLng: __CONFIG__.defaultLocale,
-    supportedLngs: __CONFIG__.supportedLocales,
+    supportedLngs: __CONFIG__.supportedLocales
 });
 
 export default i18n;
