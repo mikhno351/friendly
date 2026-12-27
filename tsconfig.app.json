@@ -29,7 +29,10 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "erasableSyntaxOnly": true,
-    "noFallthroughCasesInSwitch": true
+    "noFallthroughCasesInSwitch": true,
+    /* Json */
+    "resolveJsonModule": true,
+    "esModuleInterop": true
   },
   "include": [
     "src",
