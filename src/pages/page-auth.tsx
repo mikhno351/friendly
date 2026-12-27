@@ -95,31 +95,33 @@ const PageAuth = () => {
                     {loading && (<LoadingIndicator className={style.loading} size={76}/>)}
                     <div className={style.content}>
                         <div className={style.heading}>
-                            <h2>{t('login.heading.sign_in')}</h2>
-                            <p>{t('login.heading.description.sign_in')}</p>
+                            <h2>{t('heading.sign_in')}</h2>
+                            <p>{t('heading.description.sign_in')}</p>
                         </div>
                         <form className={style.form} onSubmit={handleSubmit}>
                             <div className={style.fields}>
                                 <TextField type={'email'} name={'email'} variant={'outlined'}
-                                           label={t('login.field.label.enter_email')}
+                                           label={t('field.label.enter_email')}
                                            value={currentEmail}
                                            autocomplete={'off'}
                                            disabled={isStringNonEmpty(currentEmail)}/>
                                 {isStringNonEmpty(currentEmail) &&
                                     <TextField type={'text'} name={'code'} variant={'outlined'} autocomplete={'off'}
-                                               label={t('login.field.label.enter_code')} placeholder={'0000-0000'}
+                                               label={t('field.label.enter_code')} placeholder={'0000-0000'}
                                                inputMode={'numeric'} pattern={'\\d{4}-\\d{4}'}
                                                disabled={!isStringNonEmpty(currentEmail)}/>}
                             </div>
-                            <p>{t('login.description.original_client')} <Anchor
-                                href={__CONFIG__.originalClientUrl}>{t('login.actions.anchor.original_client')}</Anchor>
+                            <p>{t('description.original_client')}
+                                <Anchor href={__CONFIG__.originalClientUrl}>
+                                    {t('actions.anchor.original_client')}
+                                </Anchor>
                             </p>
                             <div className={style.actions}>
                                 <Button type={'button'} variant={'text'} onClick={handleRegister}>
-                                    {t('login.actions.register')}
+                                    {t('actions.register')}
                                 </Button>
                                 <Button type={'submit'} variant={'filled'} disabled={loading}>
-                                    {t('login.actions.next')}
+                                    {t('actions.next')}
                                 </Button>
                             </div>
                         </form>
