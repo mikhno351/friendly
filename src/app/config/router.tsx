@@ -1,10 +1,10 @@
-import { createHashRouter } from 'react-router';
+import { createHashRouter, Navigate } from 'react-router';
 
 import SessionGuard from '@src/app/middleware/guard/SessionGuard';
 
 import MainLayout from '@src/layouts/main-layout';
 
-import appRoutes from '@src/data/app-routes';
+import PageCommunity from '@src/pages/page-community';
 
 const router = createHashRouter([
     {
@@ -12,10 +12,19 @@ const router = createHashRouter([
         children: [
             {
                 element: <MainLayout/>,
-                children: appRoutes,
-            },
-        ],
+                children: [
+                    {
+                        path: '/',
+                        element: <PageCommunity/>
+                    }
+                ]
+            }
+        ]
     },
+    {
+        path: '*',
+        element: <Navigate to="/" replace/>
+    }
 ]);
 
 export default router;
