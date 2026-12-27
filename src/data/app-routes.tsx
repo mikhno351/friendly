@@ -15,6 +15,9 @@ interface Route {
     };
 }
 
+/**
+ * @deprecated
+ */
 const appRoutes: Route[] = [
     {
         path: '/',
