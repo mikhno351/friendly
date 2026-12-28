@@ -1,3 +1,5 @@
+import plugin from 'tailwindcss/plugin';
+
 /** @type {import('tailwindcss').Config} */
 export default {
     content: ['./index.html', './src/**/*.{js,ts,jsx,tsx,scss}'],
@@ -65,5 +67,39 @@ export default {
                 sans: ['"Roboto"', 'sans-serif']
             }
         }
-    }
+    },
+    plugins: [
+        plugin(({addVariant, matchUtilities, theme}) => {
+            matchUtilities(
+                {
+                    'fixed-h': (value) => ({
+                        height: value,
+                        minHeight: value,
+                        maxHeight: value
+                    })
+                }, {values: theme('height')}
+            );
+            matchUtilities(
+                {
+                    'fixed-w': (value) => ({
+                        width: value,
+                        minWidth: value,
+                        maxWidth: value
+                    })
+                }, {values: theme('width')}
+            );
+            matchUtilities(
+                {
+                    'fixed-size': (value) => ({
+                        width: value,
+                        minWidth: value,
+                        maxWidth: value,
+                        height: value,
+                        minHeight: value,
+                        maxHeight: value
+                    }),
+                }, {values: theme('width')}
+            );
+        })
+    ]
 };
