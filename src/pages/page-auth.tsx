@@ -100,19 +100,19 @@ const PageAuth = () => {
                         </div>
                         <form className={style.form} onSubmit={handleSubmit}>
                             <div className={style.fields}>
-                                <TextField type={'email'} name={'email'} variant={'outlined'}
+                                <TextField type={'email'} name={'email'} variant={'baseline'}
                                            label={t('field.label.enter_email')}
                                            value={currentEmail}
                                            autocomplete={'off'}
                                            disabled={isStringNonEmpty(currentEmail)}/>
                                 {isStringNonEmpty(currentEmail) &&
-                                    <TextField type={'text'} name={'code'} variant={'outlined'} autocomplete={'off'}
+                                    <TextField type={'text'} name={'code'} variant={'baseline'} autocomplete={'off'}
                                                label={t('field.label.enter_code')} placeholder={'0000-0000'}
                                                inputMode={'numeric'} pattern={'\\d{4}-\\d{4}'}
                                                disabled={!isStringNonEmpty(currentEmail)}/>}
                             </div>
-                            <p>{t('description.original_client')}
-                                <Anchor href={__CONFIG__.originalClientUrl}>
+                            <p>{t('description.original_client') + ' '}
+                                 <Anchor href={__CONFIG__.originalClientUrl}>
                                     {t('actions.anchor.original_client')}
                                 </Anchor>
                             </p>
