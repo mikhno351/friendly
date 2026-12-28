@@ -1,0 +1,11 @@
+.card {
+  &::part(card) {
+    @apply w-full;
+  }
+
+  & .content {
+    & > .picture {
+      @apply flex fixed-size-12;
+    }
+  }
+}
