@@ -23,13 +23,12 @@ const authService = new AuthService();
 const sessionService = new SessionService();
 
 const PageAuth = () => {
+    const { setSession } = useSession();
+
     const { t } = useTranslation();
 
     const [currentEmail, setCurrentEmail] = useState<string | undefined>(undefined);
-
     const [loading, setLoading] = useState<boolean>(false);
-
-    const { setSession } = useSession();
 
     const handleRegister = () => {
         window.open(__CONFIG__.originalClientUrl + '/sign-up');
