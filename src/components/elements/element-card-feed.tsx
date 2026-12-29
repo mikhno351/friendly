@@ -1,4 +1,4 @@
-import style from '@src/style/components/card-feed.module.scss';
+import style from '@src/style/components/modules/card-feed.module.scss';
 
 import { useEffect, useRef, useState } from 'react';
 

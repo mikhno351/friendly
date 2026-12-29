@@ -1,4 +1,4 @@
-import style from '@src/style/components/markdown.module.scss';
+import style from '@src/style/components/modules/markdown.module.scss';
 
 import type { ComponentPropsWithoutRef } from 'react';
 

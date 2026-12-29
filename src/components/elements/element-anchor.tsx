@@ -1,4 +1,4 @@
-import style from '@src/style/components/anchor.module.scss';
+import style from '@src/style/components/modules/anchor.module.scss';
 
 import type { ComponentPropsWithoutRef } from 'react';
 
