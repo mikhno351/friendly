@@ -14,7 +14,7 @@ const router = createHashRouter([
                 element: <MainLayout/>,
                 children: [
                     {
-                        path: '/',
+                        path: __CONFIG__.routes.community.base,
                         element: <PageCommunity/>
                     }
                 ]
@@ -23,7 +23,7 @@ const router = createHashRouter([
     },
     {
         path: '*',
-        element: <Navigate to="/" replace/>
+        element: <Navigate to={__CONFIG__.routes.base} replace/>
     }
 ]);
 

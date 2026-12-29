@@ -8,6 +8,7 @@ export default {
         userSession: 'user-session'
     },
     routes: {
+        base: '/',
         community: {
             base: '/',
             details: '/community/{id}'

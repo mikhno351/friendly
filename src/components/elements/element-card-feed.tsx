@@ -32,6 +32,13 @@ const FriendlyCardFeed = ({ data }: FriendlyCardFeedProps) => {
                 </header>
                 <FriendlyMarkdown className={style.body}>{data.rich.markdown}</FriendlyMarkdown>
             </div>
+            <div slot={'actions'}>
+                {data.replyPreviews.map(item => {
+                    return (
+                        <span>{item.nickname}</span>
+                    );
+                })}
+            </div>
         </Card>
     );
 };
