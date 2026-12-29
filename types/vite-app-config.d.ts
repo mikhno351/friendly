@@ -9,6 +9,7 @@ interface AppConfig {
     userSession: string;
   };
   routes: {
+    base: string;
     community: {
       base: string;
       details: string;
