@@ -7,9 +7,9 @@ import type { CardElement } from 'material/elements';
 
 import FriendlyMarkdown from '@src/components/elements/element-markdown';
 import FriendlyDateTime from '@src/components/elements/element-date-time';
+import FriendlyAvatar from '@src/components/elements/element-avatar';
 
 import type { Item } from '@src/domain/services/community/community-service';
-import FriendlyAvatar from '@src/components/elements/avatar/element-avatar';
 
 interface FriendlyCardFeedProps {
     data: Item;
@@ -20,9 +20,10 @@ const FriendlyCardFeed = ({ data }: FriendlyCardFeedProps) => {
 
     const userAvatar = data.owner.avatar ? `${__CONFIG__.apiBaseUrl}/files/download/${data.owner.avatar.id}/${data.owner.avatar.accessHash}` : undefined;
 
+    // Почему не через slot? - Потому что
     return (
         <Card ref={cardRef} className={Array.from([style.card, 'material-card--flat']).join(' ')} role={'feed'}
-              variant={'elevated'}>
+              variant={'elevated'} href={'#'}>
             <div className={style.content}>
                 <FriendlyAvatar className={style.avatar} src={userAvatar}/>
                 <header className={style.header}>
