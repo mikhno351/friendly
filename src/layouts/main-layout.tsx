@@ -25,7 +25,7 @@ const MainLayout = () => {
     return (
         <div className={style.layout}>
             <NavigationRail value={location.pathname} onChange={handleChange} expanded={false} noToggle>
-                <ExtendedFab slot="header" icon={iconAdd}>{t('actions.post.add')}</ExtendedFab>
+                <ExtendedFab slot={'header'} icon={iconAdd}>{t('actions.post.add')}</ExtendedFab>
                 <NavigationRailItem key={'/'} value={'/'} icon={iconHome} selectedIcon={iconHomeFill}>
                     {t('navigation.community')}
                 </NavigationRailItem>
