@@ -5,6 +5,12 @@ export default {
     apiBaseUrl: 'https://api.getfriend.ly',
     originalClientUrl: 'https://web.getfriend.ly',
     storageKeys: {
-        userSession: 'user-session',
+        userSession: 'user-session'
+    },
+    routes: {
+        community: {
+            base: '/',
+            details: '/community/{id}'
+        }
     }
 };

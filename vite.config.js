@@ -3,7 +3,6 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
 import appConfig from './app.config.js';
-import routeConfig from './route.config.js';
 
 import { fileURLToPath } from 'node:url';
 
@@ -16,8 +15,7 @@ export default defineConfig({
         }
     },
     define: {
-        __CONFIG__: JSON.stringify(appConfig),
-        __ROUTE__: JSON.stringify(routeConfig)
+        __CONFIG__: JSON.stringify(appConfig)
     },
     resolve: {
         alias: {

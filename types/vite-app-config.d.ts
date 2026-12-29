@@ -8,6 +8,12 @@ interface AppConfig {
   storageKeys: {
     userSession: string;
   };
+  routes: {
+    community: {
+      base: string;
+      details: string;
+    }
+  };
 }
 
 declare const __CONFIG__: AppConfig;
