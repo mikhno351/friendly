@@ -15,7 +15,7 @@ interface CodeRequest {
 
 class AuthService extends AbstractBackendService {
 
-    public sendEmailRequest(data: EmailRequest): Promise<AxiosResponse<string>> {
+    public async sendEmailRequest(data: EmailRequest): Promise<AxiosResponse<string>> {
         return this.instance.post<string>('/auth/email', data, {
             headers: {
                 'X-Locale': __CONFIG__.defaultLocale
@@ -26,7 +26,7 @@ class AuthService extends AbstractBackendService {
     /**
      * @see Прежде чем использовать эту функцию, воспользуйтесь `sendEmailRequest`
      */
-    public sendCodeRequest(data: CodeRequest): Promise<AxiosResponse<Session>> {
+    public async sendCodeRequest(data: CodeRequest): Promise<AxiosResponse<Session>> {
         return this.instance.post<Session>('/auth/login', data, {
             headers: {
                 'X-Locale': __CONFIG__.defaultLocale
