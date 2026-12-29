@@ -6,20 +6,18 @@
   }
 
   & .content {
-    --defs-card-feed-size-block-owner: theme('size.12');
-
     @apply flex flex-wrap gap-4 w-full relative;
 
-    & .avatar {
-      @apply flex flex-[0_0_auto] fixed-size-[var(--defs-card-feed-size-block-owner)] bg-material-surface-variant;
+    & * {
+      @apply text-material-surface-foreground;
+    }
 
-      & > img {
-        @apply object-cover pointer-events-none;
-      }
+    & .avatar {
+      @apply flex flex-[0_0_auto];
     }
 
     & .header {
-      @apply flex flex-col flex-[1] justify-center gap-[2px] fixed-h-[var(--defs-card-feed-size-block-owner)];
+      @apply flex flex-col flex-[1] justify-center gap-[2px] fixed-h-12;
 
       & .timestamp {
         @apply text-xs text-material-surface-on-variant

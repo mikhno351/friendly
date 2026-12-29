@@ -1,0 +1,7 @@
+.avatar {
+  @apply fixed-size-12 bg-material-surface-variant;
+
+  & > img {
+    @apply object-cover pointer-events-none;
+  }
+}
