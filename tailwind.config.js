@@ -56,8 +56,8 @@ export default {
                         surface: 'color-mix(in srgb, var(--mtrl-sys-color-inverse-surface) calc(<alpha-value> * 100%), transparent)',
                         foreground: 'color-mix(in srgb, var(--mtrl-sys-color-inverse-on-surface) calc(<alpha-value> * 100%), transparent)',
                         primary: 'color-mix(in srgb, var(--mtrl-sys-color-inverse-primary) calc(<alpha-value> * 100%), transparent)',
-                    },
-                },
+                    }
+                }
             },
             borderRadius: {
                 '4xl': '28px',
