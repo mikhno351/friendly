@@ -1,3 +1,15 @@
 .page {
-  @apply w-full;
+  @apply w-full h-full overflow-y-auto relative;
+
+  & .content {
+    @apply flex flex-col gap-4 w-full mx-auto max-w-2xl relative;
+
+    & > *:first-child {
+      @apply mt-8;
+    }
+
+    & > *:last-child {
+      @apply mb-8;
+    }
+  }
 }
