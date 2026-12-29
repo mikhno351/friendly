@@ -95,7 +95,7 @@ const PageAuth = () => {
                     <div className={style.content}>
                         <div className={style.heading}>
                             <h2>{t('heading.sign_in')}</h2>
-                            <p>{t('heading.description.sign_in')}</p>
+                            <p role={'note'}>{t('heading.description.sign_in')}</p>
                         </div>
                         <form className={style.form} onSubmit={handleSubmit}>
                             <div className={style.fields}>
@@ -110,7 +110,7 @@ const PageAuth = () => {
                                                inputMode={'numeric'} pattern={'\\d{4}-\\d{4}'}
                                                disabled={!isStringNonEmpty(currentEmail)}/>}
                             </div>
-                            <p>{t('description.original_client') + ' '}
+                            <p role={'note'}>{t('description.original_client') + ' '}
                                  <Anchor href={__CONFIG__.originalClientUrl}>
                                     {t('actions.anchor.original_client')}
                                 </Anchor>

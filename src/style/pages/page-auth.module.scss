@@ -31,7 +31,7 @@
         & > .form {
           @apply flex flex-col gap-10 w-full mt-auto;
 
-          & > p {
+          & > [role="note"] {
             @apply text-sm;
           }
 
@@ -46,6 +46,10 @@
               @apply max-md:-left-[11px] relative;
             }
           }
+        }
+
+        & [role="note"] {
+          @apply font-heading;
         }
       }
 
