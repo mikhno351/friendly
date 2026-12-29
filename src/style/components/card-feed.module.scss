@@ -1,11 +1,33 @@
 .card {
+  @apply cursor-pointer;
+
   &::part(card) {
-    @apply w-full;
+    @apply w-full overflow-visible;
   }
 
   & .content {
-    & > .picture {
-      @apply flex fixed-size-12;
+    --defs-card-feed-size-block-owner: theme('size.12');
+
+    @apply flex flex-wrap gap-4 w-full relative;
+
+    & .avatar {
+      @apply flex flex-[0_0_auto] fixed-size-[var(--defs-card-feed-size-block-owner)] bg-material-surface-variant;
+
+      & > img {
+        @apply object-cover pointer-events-none;
+      }
+    }
+
+    & .header {
+      @apply flex flex-col flex-[1] justify-center gap-[2px] fixed-h-[var(--defs-card-feed-size-block-owner)];
+
+      & .timestamp {
+        @apply text-xs text-material-surface-on-variant
+      }
+    }
+
+    & .body {
+      @apply flex-[0_0_100%] w-full text-balance text-base;
     }
   }
 }

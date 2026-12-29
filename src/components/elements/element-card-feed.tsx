@@ -1,41 +1,47 @@
 import style from '@src/style/components/card-feed.module.scss';
 
-import { useEffect, useRef } from 'react';
-
-import type { CardElement } from 'material/elements';
+import { useEffect, useRef, useState } from 'react';
 
 import { Card } from 'material/react';
+import type { CardElement } from 'material/elements';
 
 import { shapeClip } from 'material/core/shapes';
 
-const CardFeed = () => {
+import FriendlyMarkdown from '@src/components/elements/element-markdown';
+import FriendlyDateTime from '@src/components/elements/element-date-time';
+
+import type { Item } from '@src/domain/services/community/community-service';
+
+interface FriendlyCardFeedProps {
+    data: Item;
+}
+
+const FriendlyCardFeed = ({ data }: FriendlyCardFeedProps) => {
     const cardRef = useRef<CardElement>(null);
 
+    const [userAvatar, setUserAvatar] = useState<string | null>(null);
+
     useEffect(() => {
-        console.debug(cardRef?.current);
-    }, []);
+        if (data.owner.avatar !== null) {
+            setUserAvatar(__CONFIG__.apiBaseUrl + '/files/download/' + data.owner.avatar.id + '/' + data.owner.avatar.accessHash);
+        }
+    }, [data.owner.avatar]);
 
     return (
-        <Card ref={cardRef} className={Array.from([style.card, 'material-card--flat']).join(' ')} variant={'elevated'}>
+        <Card ref={cardRef} className={Array.from([style.card, 'material-card--flat']).join(' ')} role={'feed'}
+              variant={'elevated'}>
             <div className={style.content}>
-                <picture className={style.picture} style={{ clipPath: shapeClip('circle') }}>
-                    <img src={'https://i.ibb.co/nq72S9mf/xd5-HS-55-XK-6el-XDQrjp-NY1-D1l1-GMihx-Gst-Upz-Ev-WYzxgu.jpg'}/>
+                <picture className={style.avatar} style={{ clipPath: shapeClip('circle') }}>
+                    <img src={userAvatar ?? undefined} loading={'lazy'}/>
                 </picture>
-                <aside>
-                    <article>
-                        <p>саша сок</p>
-                        <span>2 days ago</span>
-                    </article>
-                    <article>
-                        <span>Я думаю дропну этот аккаунт в 2027 году, потому что в френдли будут встроенные фичи для мультиакков</span>
-                        <picture>
-                            <img src={'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTaKbQdhSReq6H-kvi4iXv3aTmxeQ21hHmqOCCRfsKx8DZzawuZVfBRaiI&s=10'}/>
-                        </picture>
-                    </article>
-                </aside>
+                <header className={style.header}>
+                    <h6 role={'heading'} rel={'owner'}>{data.owner.nickname}</h6>
+                    <FriendlyDateTime className={style.timestamp} date={data.instant}/>
+                </header>
+                <FriendlyMarkdown className={style.body}>{data.rich.markdown}</FriendlyMarkdown>
             </div>
         </Card>
     );
 };
 
-export default CardFeed;
+export default FriendlyCardFeed;
