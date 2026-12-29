@@ -13,7 +13,8 @@
   },
   "actions": {
     "anchor": {
-      "original_client": "Go to the original client"
+      "original_client": "Go to the original client",
+      "scroll_to_top": "Back to top"
     },
     "next": "Next",
     "register": "Create account",
