@@ -1,6 +1,7 @@
 import style from '@src/style/components/modules/card-feed.module.scss';
 
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
+import { generatePath, useNavigate } from 'react-router';
 
 import { Card } from 'material/react';
 import type { CardElement } from 'material/elements';
@@ -18,12 +19,37 @@ interface FriendlyCardFeedProps {
 const FriendlyCardFeed = ({ data }: FriendlyCardFeedProps) => {
     const cardRef = useRef<CardElement>(null);
 
+    const navigate = useNavigate();
+
+    const path = generatePath(__CONFIG__.routes.community.details, {
+        id: String(data.id)
+    });
+
+    useEffect(() => {
+        const card = cardRef.current;
+
+        if (!card) {
+            return;
+        }
+
+        const handleClick = (event: MouseEvent) => {
+            event.preventDefault();
+            navigate(path);
+        };
+
+        card.addEventListener('click', handleClick);
+
+        return () => {
+            card.removeEventListener('click', handleClick);
+        };
+    }, [navigate, path]);
+
     const userAvatar = data.owner.avatar ? `${__CONFIG__.apiBaseUrl}/files/download/${data.owner.avatar.id}/${data.owner.avatar.accessHash}` : undefined;
 
     // Почему не через slot? - Потому что
     return (
         <Card ref={cardRef} className={Array.from([style.card, 'material-card--flat']).join(' ')} role={'feed'}
-              variant={'elevated'} href={'#'}>
+              variant={'elevated'} href={path}>
             <div className={style.content}>
                 <FriendlyAvatar className={style.avatar} src={userAvatar}/>
                 <header className={style.header}>

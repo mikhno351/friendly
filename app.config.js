@@ -11,7 +11,7 @@ export default {
         base: '/',
         community: {
             base: '/',
-            details: '/community/{id}'
+            details: '/community/:id'
         }
     }
 };
