@@ -1,9 +1,8 @@
 import style from '@src/style/components/modules/card-feed.module.scss';
 
-import { useEffect, useRef } from 'react';
-import { generatePath, useNavigate } from 'react-router';
+import { useRef } from 'react';
 
-import { Card } from 'material/react';
+import { Card, Divider } from 'material/react';
 import type { CardElement } from 'material/elements';
 
 import FriendlyMarkdown from '@src/components/elements/element-markdown';
@@ -11,40 +10,26 @@ import FriendlyDateTime from '@src/components/elements/element-date-time';
 import FriendlyAvatar from '@src/components/elements/element-avatar';
 
 import type { Item } from '@src/domain/services/community/community-service';
+import type { Avatar } from '@src/domain/services/user/user-service';
+import FileService from '@src/domain/services/file/file-service';
+import FriendlyAvatarGroup from '@src/components/elements/groups/element-avatar-group';
 
 interface FriendlyCardFeedProps {
     data: Item;
 }
 
+const fileService = new FileService();
+
+const getAvatarUrl = (avatar?: Avatar | null) => {
+    return avatar ? fileService.getFileUrl(avatar.id, avatar.accessHash) : undefined;
+};
+
 const FriendlyCardFeed = ({ data }: FriendlyCardFeedProps) => {
     const cardRef = useRef<CardElement>(null);
 
-    const navigate = useNavigate();
+    const path = __CONFIG__.originalClientUrl + '/community/' + String(data.id) + '/replies';
 
-    const path = generatePath(__CONFIG__.routes.community.details, {
-        id: String(data.id)
-    });
-
-    useEffect(() => {
-        const card = cardRef.current;
-
-        if (!card) {
-            return;
-        }
-
-        const handleClick = (event: MouseEvent) => {
-            event.preventDefault();
-            navigate(path);
-        };
-
-        card.addEventListener('click', handleClick);
-
-        return () => {
-            card.removeEventListener('click', handleClick);
-        };
-    }, [navigate, path]);
-
-    const userAvatar = data.owner.avatar ? `${__CONFIG__.apiBaseUrl}/files/download/${data.owner.avatar.id}/${data.owner.avatar.accessHash}` : undefined;
+    const userAvatar = getAvatarUrl(data.owner.avatar);
 
     // Почему не через slot? - Потому что
     return (
@@ -58,12 +43,15 @@ const FriendlyCardFeed = ({ data }: FriendlyCardFeedProps) => {
                 </header>
                 <FriendlyMarkdown className={style.body}>{data.rich.markdown}</FriendlyMarkdown>
             </div>
-            <div slot={'actions'}>
-                {data.replyPreviews.map(item => {
-                    return (
-                        <span>{item.nickname}</span>
-                    );
-                })}
+            <div className={style.replies} slot={'actions'}>
+                <Divider/>
+                <FriendlyAvatarGroup className={style.group} role={'group'}>
+                    {data.replyPreviews.slice(-5).map(item => {
+                        return (
+                            <FriendlyAvatar key={item.id} src={getAvatarUrl(item.avatar)} size={'small'} title={item.nickname}/>
+                        );
+                    })}
+                </FriendlyAvatarGroup>
             </div>
         </Card>
     );

@@ -1,5 +1,11 @@
 .avatar {
-  @apply fixed-size-12 bg-material-surface-variant;
+  --defs-avatar-size: theme('size.12');
+
+  @apply fixed-size-[var(--defs-avatar-size)] bg-material-surface-container-highest;
+
+  &.small {
+    --defs-avatar-size: theme('size.8');
+  }
 
   & > img {
     @apply object-cover pointer-events-none;

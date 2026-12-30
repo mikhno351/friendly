@@ -1,0 +1,11 @@
+.group {
+  @apply flex items-center w-auto relative;
+
+  & > * {
+    @apply relative;
+
+    &:not(:first-child) {
+      @apply -ml-3;
+    }
+  }
+}

@@ -5,6 +5,10 @@
     @apply w-full overflow-visible;
   }
 
+  &::part(actions) {
+    @apply p-0 rounded-b-[inherit] bg-[inherit];
+  }
+
   & .content {
     @apply flex flex-wrap gap-4 w-full relative;
 
@@ -26,6 +30,14 @@
 
     & .body {
       @apply flex-[0_0_100%] w-full text-balance text-base;
+    }
+  }
+
+  & .replies {
+    @apply flex flex-col w-full bg-[inherit];
+
+    & .group {
+      @apply p-4 bg-[inherit];
     }
   }
 }

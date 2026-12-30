@@ -13,7 +13,7 @@
     }
 
     &:is(img) {
-      @apply rounded-md pointer-events-none;
+      @apply w-full h-auto aspect-square rounded-md object-contain bg-material-surface-container-high pointer-events-none;
     }
   }
 }
